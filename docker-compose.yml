@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 services:
 
+=======
+name: opendlc
+services:  
+>>>>>>> 8c45227aabcf31a3e8c2af9d738ea82ba7204ea5
   # 1) La web (PHP + Apache)
   web:
     build: ./docker/web

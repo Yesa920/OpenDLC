@@ -106,7 +106,11 @@
 
 <body>
 <div class="top-bar">
+<<<<<<< HEAD
   <a href="../pagina_principal.html" class="btn inicio">🏠 Ir a la pagina principal</a>
+=======
+  <a href="../logout.php" class="btn inicio">🚪 Cerrar sesión</a>
+>>>>>>> 8c45227aabcf31a3e8c2af9d738ea82ba7204ea5
 
   <div class="nav-right">
 	<a href="insert.php" class="btn">➕ Insert</a>
