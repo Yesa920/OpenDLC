@@ -9,13 +9,12 @@
 </head>
 <body>
 <div class="top-bar">
-  <a href="../pagina_principal.html" class="btn inicio">🏠 Ir a la pagina principal</a>
+  <a href="../logout.php" class="btn inicio">🚪 Cerrar sesión</a>
   <div class="nav-right">
     <a href="update.php" class="btn">✏️ Update</a>
     <a href="delete.php" class="btn danger">🗑 Delete</a>
     <a href="consultar.php" class="btn">📄 Consultar</a>
     <a href="ventas_globales.php" class="btn">📊 Ventas</a>
-      <a href="../logout.php" class="btn">🚪 Cerrar sesión</a>
   </div>
 </div>
 
@@ -87,6 +86,19 @@
 function previsualizarImagen(input) {
   const container = document.getElementById("preview-container");
   const img = document.getElementById("preview-img");
+  if (input.files && input.files[0]) {
+    const f = input.files[0];
+    if (!/\.(jpe?g|png|gif|webp)$/i.test(f.name) || (f.type && !f.type.startsWith("image/"))) {
+      alert("Ese archivo no es una imagen. Elige un archivo JPG, PNG, GIF o WEBP.");
+      input.value = ""; container.style.display = "none"; img.src = "";
+      return;
+    }
+    if (f.size > 5 * 1024 * 1024) {
+      alert("La imagen pesa demasiado (maximo 5 MB).");
+      input.value = ""; container.style.display = "none"; img.src = "";
+      return;
+    }
+  }
   if (input.files && input.files[0]) {
     const reader = new FileReader();
     reader.onload = function(e) {

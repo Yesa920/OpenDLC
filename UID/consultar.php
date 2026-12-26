@@ -11,14 +11,13 @@
 </head>
 <body>
 <div class="top-bar">
-  <a href="../pagina_principal.html" class="btn inicio">🏠 Ir a la pagina principal</a>
+  <a href="../logout.php" class="btn inicio">🚪 Cerrar sesión</a>
 
   <div class="nav-right">
 	<a href="insert.php" class="btn">➕ Insert</a>
     <a href="update.php" class="btn">✏️ Update</a>
     <a href="delete.php" class="btn danger">🗑 Delete</a>
     <a href="ventas_globales.php" class="btn">📊 Ventas</a>
-      <a href="../logout.php" class="btn">🚪 Cerrar sesión</a>
   </div>
 </div>
 <h1>Para hacer un consultar complete</h1>

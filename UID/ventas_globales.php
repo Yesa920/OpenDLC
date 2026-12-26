@@ -61,14 +61,13 @@
 <div class="top-bar">
 
 
-  <a href="../pagina_principal.html" class="btn inicio">🏠 Ir a la pagina principal</a>
+  <a href="../logout.php" class="btn inicio">🚪 Cerrar sesión</a>
   <div id="adminTop" style="text-align:center; font-weight:bold;"></div>
   <div class="nav-right">
 	<a href="insert.php" class="btn">➕ Insert</a>
     <a href="update.php" class="btn">✏️ Update</a>
     <a href="delete.php" class="btn danger">🗑 Delete</a>
     <a href="consultar.php" class="btn">📄 Consultar</a>
-      <a href="../logout.php" class="btn">🚪 Cerrar sesión</a>
   </div>
 </div>
 

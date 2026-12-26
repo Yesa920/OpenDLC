@@ -1,5 +1,5 @@
-services:
-
+name: opendlc
+services:  
   # 1) La web (PHP + Apache)
   web:
     build: ./docker/web
