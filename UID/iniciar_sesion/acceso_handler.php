@@ -69,6 +69,7 @@ if ($accion === 'login') {
         if (verificar_y_actualizar($conexion, 'administradores', 'id_administrador', $admin['id_administrador'], $admin['contrasegna'], $clave)) {
             lim_limpiar($claveUsuario);
             session_regenerate_id(true);   // sesion nueva al entrar (evita fijacion de sesion)
+            $_SESSION['ua'] = $_SERVER['HTTP_USER_AGENT'] ?? '';
             $_SESSION['id_administrador'] = $admin['id_administrador'];
             $stmt->close();
             mysqli_close($conexion);
@@ -87,6 +88,7 @@ if ($accion === 'login') {
         if (verificar_y_actualizar($conexion, 'cliente', 'id_cliente', $cliente['id_cliente'], $cliente['contrasegna'], $clave)) {
             lim_limpiar($claveUsuario);
             session_regenerate_id(true);
+            $_SESSION['ua'] = $_SERVER['HTTP_USER_AGENT'] ?? '';
             $_SESSION['id_cliente'] = $cliente['id_cliente'];
             $_SESSION['nombre'] = $cliente['nombre'];
             $_SESSION['email'] = $cliente['email'];
@@ -121,6 +123,7 @@ if ($accion === 'demo_cliente') {
         login_fallo('No existe la cuenta de demostración.', '');
     }
     session_regenerate_id(true);
+    $_SESSION['ua'] = $_SERVER['HTTP_USER_AGENT'] ?? '';
     $_SESSION['id_cliente'] = $demo['id_cliente'];
     $_SESSION['nombre'] = $demo['nombre'];
     $_SESSION['email'] = $demo['email'];
@@ -201,6 +204,7 @@ if ($accion === 'registro_cliente') {
 
     lim_registrar('registro|' . lim_ip(), 3600);
     session_regenerate_id(true);
+    $_SESSION['ua'] = $_SERVER['HTTP_USER_AGENT'] ?? '';
     $_SESSION['id_cliente'] = $nuevoId;
     $_SESSION['nombre']     = $nombre;
     $_SESSION['email']      = $correo;
