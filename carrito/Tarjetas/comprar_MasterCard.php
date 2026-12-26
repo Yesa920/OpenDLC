@@ -81,57 +81,28 @@ if ($id_usuario) {
 </div>
 
 <div class="card">
-<<<<<<< HEAD
-=======
-<div style="background:#fff7ed; border:2px solid #f97316; border-radius:8px; padding:14px 16px; margin-bottom:16px; color:#7c2d12; line-height:1.5;">
-  <strong>⚠️ ZONA DE PAGO SIMULADA (proyecto de demostración)</strong><br>
-  No se realiza ningún cobro y <strong>no debes escribir los datos de tu tarjeta real</strong>.
-  Usa un número inventado (por ejemplo <code>4242424242424242</code>), cualquier fecha futura y un código como <code>123</code>.
-  Los datos de la tarjeta ni siquiera salen de tu navegador: no se envían ni se guardan.<br>
-  <small>En una tienda real, el pago lo gestiona una pasarela de pago contratada con un banco o un proveedor autorizado
-  (por ejemplo Redsys o Stripe). Los datos de la tarjeta se escriben en la página segura de esa entidad, nunca en el servidor de la tienda,
-  y es el banco quien autoriza el cobro.</small>
-</div>
-
->>>>>>> 8c45227aabcf31a3e8c2af9d738ea82ba7204ea5
 <p>Los campos con * son obligatorios o que esten en <style color="red">rojo</style></p>
 <h2>Has elegido MasterCard,Visa,American_Express</h2>
 
 <form method="post" action="comprarAccion.php" id="formCompra">
 
     <label for="numTar">Número de la tarjeta*</label><br>
-<<<<<<< HEAD
     <input type="text" id="numTar" name="numTar" minlength="13" maxlength="19" pattern="\d{13,19}" required/><br>
 
     <label>Fecha de caducidad*</label><br>
     <label for="mes">Mes</label>
     <select id="mes" name="mes" required>
-=======
-    <input type="text" id="numTar" autocomplete="off" minlength="13" maxlength="19" pattern="\d{13,19}" required/><br>
-
-    <label>Fecha de caducidad*</label><br>
-    <label for="mes">Mes</label>
-    <select id="mes" autocomplete="off" required>
->>>>>>> 8c45227aabcf31a3e8c2af9d738ea82ba7204ea5
         <option value="">--</option>
         <?php for($m=1;$m<=12;$m++) { printf('<option value="%02d">%02d</option>', $m,$m); } ?>
     </select>
     <label for="anio">Año</label>
-<<<<<<< HEAD
     <select id="anio" name="anio" required>
-=======
-    <select id="anio" autocomplete="off" required>
->>>>>>> 8c45227aabcf31a3e8c2af9d738ea82ba7204ea5
         <option value="">--</option>
         <?php for($y=date("Y");$y<=2050;$y++) { echo "<option value='$y'>$y</option>"; } ?>
     </select><br>
 
     <label for="codSeg">Código de seguridad*</label><br>
-<<<<<<< HEAD
     <input type="password" id="codSeg" name="codSeg" minlength="3" maxlength="4" pattern="\d{3,4}" required/><br>
-=======
-    <input type="password" id="codSeg" autocomplete="off" minlength="3" maxlength="4" pattern="\d{3,4}" required/><br>
->>>>>>> 8c45227aabcf31a3e8c2af9d738ea82ba7204ea5
 
     <h2>Informe de facturación</h2>
     <div class="seccion-entrega">

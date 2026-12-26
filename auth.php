@@ -52,12 +52,8 @@ function auth_existe($tabla, $columna, $id) {
 
 function requerir_cliente() {
     $id = (int)($_SESSION['id_cliente'] ?? 0);
-<<<<<<< HEAD
     $uaOk = ($_SESSION['ua'] ?? '') === ($_SERVER['HTTP_USER_AGENT'] ?? '');
     if ($id > 0 && $uaOk && auth_existe('cliente', 'id_cliente', $id)) {
-=======
-    if ($id > 0 && auth_existe('cliente', 'id_cliente', $id)) {
->>>>>>> 8c45227aabcf31a3e8c2af9d738ea82ba7204ea5
         return;
     }
     unset($_SESSION['id_cliente']);
@@ -66,12 +62,8 @@ function requerir_cliente() {
 
 function requerir_admin() {
     $id = (int)($_SESSION['id_administrador'] ?? 0);
-<<<<<<< HEAD
     $uaOk = ($_SESSION['ua'] ?? '') === ($_SERVER['HTTP_USER_AGENT'] ?? '');
     if ($id > 0 && $uaOk && auth_existe('administradores', 'id_administrador', $id)) {
-=======
-    if ($id > 0 && auth_existe('administradores', 'id_administrador', $id)) {
->>>>>>> 8c45227aabcf31a3e8c2af9d738ea82ba7204ea5
         return;
     }
     unset($_SESSION['id_administrador']);

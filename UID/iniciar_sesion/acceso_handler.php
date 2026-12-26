@@ -14,36 +14,6 @@ function login_fallo($mensaje, $usuario) {
     exit();
 }
 
-<<<<<<< HEAD
-=======
-// Claves del contador de intentos para lo que se ha escrito en el login:
-//  - una por cada CUENTA que coincide (da igual si se escribe el nombre o el email de esa cuenta)
-//  - una por el texto escrito (asi tambien se limitan los usuarios que no existen)
-function claves_intentos($conexion, $ip, $usuario) {
-    $claves = ['login|' . $ip . '|' . mb_strtolower($usuario)];
-
-    $q = $conexion->prepare("SELECT id_administrador FROM administradores WHERE usuario = ?");
-    $q->bind_param('s', $usuario);
-    $q->execute();
-    $r = $q->get_result();
-    while ($f = $r->fetch_assoc()) {
-        $claves[] = 'login|' . $ip . '|admin|' . $f['id_administrador'];
-    }
-    $q->close();
-
-    $q = $conexion->prepare("SELECT id_cliente FROM cliente WHERE nombre = ? OR email = ?");
-    $q->bind_param('ss', $usuario, $usuario);
-    $q->execute();
-    $r = $q->get_result();
-    while ($f = $r->fetch_assoc()) {
-        $claves[] = 'login|' . $ip . '|cliente|' . $f['id_cliente'];
-    }
-    $q->close();
-
-    return $claves;
-}
-
->>>>>>> 8c45227aabcf31a3e8c2af9d738ea82ba7204ea5
 function verificar_y_actualizar($conexion, $tabla, $columnaId, $id, $guardada, $clave) {
     $guardada = (string)$guardada;
     $esHash = (bool)preg_match('/^\$2[aby]\$\d\d\$/', $guardada);
@@ -76,7 +46,6 @@ if ($accion === 'login') {
         login_fallo('Debes completar usuario y contraseña.', $usuario);
     }
 
-<<<<<<< HEAD
     // Limite de intentos: 5 fallos por usuario y 20 por conexion cada 15 minutos
     $ip = lim_ip();
     $claveUsuario = 'login|' . $ip . '|' . mb_strtolower($usuario);
@@ -87,25 +56,6 @@ if ($accion === 'login') {
 
     $conexion = mysqli_connect(getenv('DB_HOST'), getenv('DB_USER'), getenv('DB_PASS'), getenv('DB_NAME')) or die("Error de conexion");
 
-=======
-    // Limite de intentos: 5 fallos por CUENTA y 20 por conexion cada 15 minutos.
-    // Es por cuenta: si fallas con el nombre y luego pruebas con el email, cuenta como la misma.
-    $ip = lim_ip();
-    $claveIp = 'login-ip|' . $ip;
-
-    $conexion = mysqli_connect(getenv('DB_HOST'), getenv('DB_USER'), getenv('DB_PASS'), getenv('DB_NAME')) or die("Error de conexion");
-
-    $clavesIntentos = claves_intentos($conexion, $ip, $usuario);
-    $bloqueado = lim_excedido($claveIp, 20, 900);
-    foreach ($clavesIntentos as $k) {
-        if (lim_excedido($k, 5, 900)) { $bloqueado = true; }
-    }
-    if ($bloqueado) {
-        mysqli_close($conexion);
-        login_fallo('Demasiados intentos fallidos. Espera 15 minutos y vuelve a probar.', $usuario);
-    }
-
->>>>>>> 8c45227aabcf31a3e8c2af9d738ea82ba7204ea5
     // Las contrasenas se guardan con hash (bcrypt + sal aleatoria):
     // no se puede "buscar" la contrasena en la consulta, se trae el hash y se
     // comprueba con password_verify().
@@ -117,15 +67,9 @@ if ($accion === 'login') {
     $resAdmin = $stmt->get_result();
     while ($admin = $resAdmin->fetch_assoc()) {
         if (verificar_y_actualizar($conexion, 'administradores', 'id_administrador', $admin['id_administrador'], $admin['contrasegna'], $clave)) {
-<<<<<<< HEAD
             lim_limpiar($claveUsuario);
             session_regenerate_id(true);   // sesion nueva al entrar (evita fijacion de sesion)
             $_SESSION['ua'] = $_SERVER['HTTP_USER_AGENT'] ?? '';
-=======
-            lim_limpiar($clavesIntentos[0]);
-            lim_limpiar('login|' . $ip . '|admin|' . $admin['id_administrador']);
-            session_regenerate_id(true);   // sesion nueva al entrar (evita fijacion de sesion)
->>>>>>> 8c45227aabcf31a3e8c2af9d738ea82ba7204ea5
             $_SESSION['id_administrador'] = $admin['id_administrador'];
             $stmt->close();
             mysqli_close($conexion);
@@ -142,15 +86,9 @@ if ($accion === 'login') {
     $resCliente = $stmt->get_result();
     while ($cliente = $resCliente->fetch_assoc()) {
         if (verificar_y_actualizar($conexion, 'cliente', 'id_cliente', $cliente['id_cliente'], $cliente['contrasegna'], $clave)) {
-<<<<<<< HEAD
             lim_limpiar($claveUsuario);
             session_regenerate_id(true);
             $_SESSION['ua'] = $_SERVER['HTTP_USER_AGENT'] ?? '';
-=======
-            lim_limpiar($clavesIntentos[0]);
-            lim_limpiar('login|' . $ip . '|cliente|' . $cliente['id_cliente']);
-            session_regenerate_id(true);
->>>>>>> 8c45227aabcf31a3e8c2af9d738ea82ba7204ea5
             $_SESSION['id_cliente'] = $cliente['id_cliente'];
             $_SESSION['nombre'] = $cliente['nombre'];
             $_SESSION['email'] = $cliente['email'];
@@ -163,13 +101,7 @@ if ($accion === 'login') {
     $stmt->close();
 
     mysqli_close($conexion);
-<<<<<<< HEAD
     lim_registrar($claveUsuario, 900);
-=======
-    foreach ($clavesIntentos as $k) {
-        lim_registrar($k, 900);
-    }
->>>>>>> 8c45227aabcf31a3e8c2af9d738ea82ba7204ea5
     lim_registrar($claveIp, 900);
     login_fallo('Usuario o contraseña incorrectos.', $usuario);
 }
@@ -191,10 +123,7 @@ if ($accion === 'demo_cliente') {
         login_fallo('No existe la cuenta de demostración.', '');
     }
     session_regenerate_id(true);
-<<<<<<< HEAD
     $_SESSION['ua'] = $_SERVER['HTTP_USER_AGENT'] ?? '';
-=======
->>>>>>> 8c45227aabcf31a3e8c2af9d738ea82ba7204ea5
     $_SESSION['id_cliente'] = $demo['id_cliente'];
     $_SESSION['nombre'] = $demo['nombre'];
     $_SESSION['email'] = $demo['email'];
@@ -275,10 +204,7 @@ if ($accion === 'registro_cliente') {
 
     lim_registrar('registro|' . lim_ip(), 3600);
     session_regenerate_id(true);
-<<<<<<< HEAD
     $_SESSION['ua'] = $_SERVER['HTTP_USER_AGENT'] ?? '';
-=======
->>>>>>> 8c45227aabcf31a3e8c2af9d738ea82ba7204ea5
     $_SESSION['id_cliente'] = $nuevoId;
     $_SESSION['nombre']     = $nombre;
     $_SESSION['email']      = $correo;

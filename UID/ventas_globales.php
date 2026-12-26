@@ -61,21 +61,14 @@
 <div class="top-bar">
 
 
-<<<<<<< HEAD
   <a href="../pagina_principal.html" class="btn inicio">🏠 Ir a la pagina principal</a>
-=======
-  <a href="../logout.php" class="btn inicio">🚪 Cerrar sesión</a>
->>>>>>> 8c45227aabcf31a3e8c2af9d738ea82ba7204ea5
   <div id="adminTop" style="text-align:center; font-weight:bold;"></div>
   <div class="nav-right">
 	<a href="insert.php" class="btn">➕ Insert</a>
     <a href="update.php" class="btn">✏️ Update</a>
     <a href="delete.php" class="btn danger">🗑 Delete</a>
     <a href="consultar.php" class="btn">📄 Consultar</a>
-<<<<<<< HEAD
       <a href="../logout.php" class="btn">🚪 Cerrar sesión</a>
-=======
->>>>>>> 8c45227aabcf31a3e8c2af9d738ea82ba7204ea5
   </div>
 </div>
 
