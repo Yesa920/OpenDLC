@@ -2,7 +2,7 @@
 FROM python:3.12-slim
 
 WORKDIR /app
-RUN pip install --no-cache-dir flask
+RUN pip install --no-cache-dir flask gunicorn
 
 # server.py no se copia aqui: docker-compose.yml lo conecta desde tu carpeta
-CMD ["python", "server.py"]
+CMD ["gunicorn", "--workers", "1", "--threads", "4", "--bind", "0.0.0.0:5000", "server:app"]
