@@ -1,0 +1,15 @@
+# Protecciones para XAMPP (en Docker ya lo hace docker/web/seguridad.conf)
+
+# Ficheros que no se deben servir -> 403
+<FilesMatch "^\.env|^\.git|\.(sql|yml|json)$|^Dockerfile$">
+    Require all denied
+</FilesMatch>
+
+# Carpetas internas y libreria de correo -> 403
+RedirectMatch 403 "/(\.git|db|docker|PHPMailer-master)(/|$)"
+
+# Nada de ejecutar PHP en las carpetas de imagenes subidas
+RedirectMatch 403 "/imagenes(_productos)?/.*\.(php|phtml|phar|php[0-9])($|/)"
+
+# Sin listado de carpetas
+Options -Indexes
