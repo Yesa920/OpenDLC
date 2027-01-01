@@ -128,6 +128,17 @@ if ($accion === 'login') {
             $_SESSION['id_cliente'] = $cliente['id_cliente'];
             $_SESSION['nombre'] = $cliente['nombre'];
             $_SESSION['email'] = $cliente['email'];
+
+            // Venia de pulsar Google con este correo: ya ha puesto la contraseña, se vincula
+            $p = $_SESSION['google_pendiente'] ?? null;
+            if ($p && strcasecmp($p['email'], $cliente['email']) === 0 && time() - $p['hora'] < 600) {
+                $up = $conexion->prepare("UPDATE cliente SET google_id = ? WHERE id_cliente = ? AND google_id IS NULL");
+                $up->bind_param('si', $p['sub'], $cliente['id_cliente']);
+                $up->execute();
+                $up->close();
+                $_SESSION['msg_google'] = 'Cuenta de Google vinculada.';
+            }
+            unset($_SESSION['google_pendiente']);
             $stmt->close();
             mysqli_close($conexion);
             header("Location: ../../cliente.php");
@@ -230,12 +241,15 @@ if ($accion === 'registro_cliente') {
         redirigir_con_error('Este correo ya está registrado.', $datos);
     }
 
+    // El telefono es opcional: si viene vacio se guarda NULL
+    $telefonoBD = $telefono === '' ? null : $telefono;
+
     // password_hash genera una sal aleatoria distinta para cada contrasena
     // y la guarda dentro del propio hash: no hay que anadir ninguna a mano.
     $hash = password_hash($contrasena, PASSWORD_DEFAULT);
 
     $stmtIns = $conexion->prepare("INSERT INTO cliente(nombre,apellido,cp,email,telefono,contrasegna) VALUES (?,?,?,?,?,?)");
-    $stmtIns->bind_param('ssssss', $nombre, $apellido, $cp, $correo, $telefono, $hash);
+    $stmtIns->bind_param('ssssss', $nombre, $apellido, $cp, $correo, $telefonoBD, $hash);
     $stmtIns->execute() or die("Error en registro");
     $nuevoId = $stmtIns->insert_id;
     $stmtIns->close();

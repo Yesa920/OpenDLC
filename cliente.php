@@ -102,6 +102,7 @@ function cambiarCantidad(btn, cambio) {
         <a href="devolucion.php">Devoluciones/Valorar</a>
         <a href="UID/iniciar_sesion/acceso.php">Iniciar sesion con otra cuenta</a>
         <a href="Ayuda/formularioAyuda.php">Ayuda</a>
+        <?php include 'boton_google.php'; ?>
         <a href="logout.php">Cerrar sesion</a>
       </div>
     </div>

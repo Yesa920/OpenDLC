@@ -1,6 +1,9 @@
 <?php
 session_start();
-
+if (($_SERVER['HTTP_HOST'] ?? '') === '127.0.0.1:8080') {
+    header('Location: http://localhost:8080' . $_SERVER['REQUEST_URI']);
+    exit();
+}
 // Recuperar datos y error del intento de registro fallido
 $registro_error = $_SESSION['registro_error'] ?? '';
 $recuperar_ok   = $_SESSION['recuperar_ok']   ?? '';
@@ -11,6 +14,7 @@ unset($_SESSION['registro_error'], $_SESSION['registro_datos'], $_SESSION['recup
 $login_error = $_SESSION['login_error'] ?? '';
 $v_usuario   = htmlspecialchars($_SESSION['login_usuario'] ?? '');
 unset($_SESSION['login_error'], $_SESSION['login_usuario']);
+$google_id = htmlspecialchars((string)getenv('GOOGLE_CLIENT_ID'));
 $demo_activo = getenv('DEMO_MODE') === '1';
 
 $v_nombre   = htmlspecialchars($d['nombre']   ?? '');
@@ -132,7 +136,14 @@ $v_telefono = htmlspecialchars($d['telefono'] ?? '');
         <a href="recuperar_contrasena.php" style="font-size:13px; margin: 0 0 10px 0; display:inline-block;">¿Olvidaste tu contraseña?</a>
 
         <input type="hidden" name="accion" value="login">
-        <input type="submit" value="Entrar">
+        <input type="submit" value="Iniciar Sesion">
+
+        <p>________________________________________________</p>
+        <div style="display:flex; justify-content:center;">
+        <?php if ($google_id): ?>
+          <div class="g_id_signin" data-type="standard" data-text="signin_with" data-size="medium"></div>
+        <?php endif; ?>
+        </div>
       </form>
 
       <?php if ($demo_activo): ?>
@@ -188,6 +199,12 @@ $v_telefono = htmlspecialchars($d['telefono'] ?? '');
 
         <input type="hidden" name="accion" value="registro_cliente">
         <input type="submit" value="Crear cuenta">
+        <p>_________________________________________________</p>
+        <div style="display:flex; justify-content:center;">
+          <?php if ($google_id): ?>
+            <div class="g_id_signin" data-type="standard" data-text="signup_with" data-size="medium"></div>
+          <?php endif; ?>
+        </div>
       </form>
     </section>
 
@@ -196,6 +213,14 @@ $v_telefono = htmlspecialchars($d['telefono'] ?? '');
       <a href="../../Ayuda/formularioAyuda.php">Ayuda / Quejas</a>.
     </p>
   </div>
+<?php if ($google_id): ?>
+<?php $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'; ?>
+<div id="g_id_onload"
+     data-client_id="<?= $google_id ?>"
+     data-ux_mode="redirect"
+     data-login_uri="<?= htmlspecialchars(($https ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'] . dirname($_SERVER['SCRIPT_NAME']) . '/google_login.php') ?>"></div>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<?php endif; ?>
 <script>
 const SVG_EYE = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
 const SVG_EYE_OFF = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;

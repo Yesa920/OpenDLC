@@ -20,6 +20,7 @@ services:
       IA_MODEL: ${IA_MODEL:-}
       IA_KEY: ${IA_KEY:-}
       IA_MAX_DIA: ${IA_MAX_DIA:-300}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       DEMO_MODE: ${DEMO_MODE:-0}   # 1 = boton "Entrar como cliente demo" en el login
     depends_on:
       - db

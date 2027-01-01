@@ -3,6 +3,8 @@
 .env
 .env.*
 !.env.example
+vendor/
+client_secret*.json
 
 # Datos generados al usar la web
 chat.json
