@@ -1,6 +1,6 @@
 ﻿# 🖥️ OpenDLC — tienda web de componentes de PC
 
-Proyecto de fin de ciclo (DAM): una tienda online de componentes de ordenador y PCs premontados, con panel de administración y chatbot con IA.
+Proyecto de fin de ciclo (DAM) y más configuraciones de puesta a producción segura (curso de especialización en ciberseguridad en entornos de las tecnologías de la información): una tienda online de componentes de ordenador y PCs premontados, con panel de administración y chatbot con IA.
 
 > **▶ Demo online:**
 > Pulsa **"Entrar como cliente demo"** en la página de acceso y ya estás dentro, sin registrarte.
@@ -20,8 +20,8 @@ PHP 8.4 + Apache · MariaDB 10.11 · Flask (Python) · JavaScript · Docker Comp
 Solo necesitas [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 
 ```powershell
-git clone https://github.com/TU_USUARIO/TU_REPOSITORIO.git
-cd TU_REPOSITORIO
+git clone https://github.com/Yesa920/OpenDLC.git
+cd OpenDLC
 Copy-Item .env.example .env      # y edita .env: pon contraseñas largas inventadas
 docker compose up -d --build
 ```
@@ -118,6 +118,6 @@ Requisito: Docker Desktop.
 6. Para pararlo: `docker compose down`
 
 Si no quiere descargarse nada y no sabe como exportar al XAMPP el proyecto aquí un video de cómo es la página:
-https://youtu.be/w4PCFVlu6bA
+https://youtu.be/w4PCFVlu6bA (sin cuenta de google)
 
 
